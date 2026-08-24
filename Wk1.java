@@ -1,21 +1,30 @@
-public class SeatChecker {
-    static void checkDuplicateSeats(int[] seatNumbers) {
-        boolean foundDuplicate = false;
-        for (int i = 0; i < seatNumbers.length; i++) {
-            for (int j = i + 1; j < seatNumbers.length; j++) {
-                if (seatNumbers[i] == seatNumbers[j]) {
-                    System.out.println("Duplicate Seat Number Found: " + seatNumbers[i]);
-                    foundDuplicate = true;
-                }
+public class TypingChecker {
+    static void checkTypingAccuracy(String original, String typed) {
+        int matched = 0;
+        int firstMismatchPos = -1;
+
+        for (int i = 0; i < original.length(); i++) {
+            if (original.charAt(i) == typed.charAt(i)) {
+                matched++;
+            } else if (firstMismatchPos == -1) {
+                firstMismatchPos = i;
             }
         }
-        if (!foundDuplicate) {
-            System.out.println("No Duplicate Seats Found");
+
+        double accuracy = ((double) matched / original.length()) * 100;
+
+        if (firstMismatchPos == -1) {
+            System.out.printf("Matched: %d/%d | Accuracy: %.2f%% | No Mismatches%n",
+                    matched, original.length(), accuracy);
+        } else {
+            System.out.printf("Matched: %d/%d | Accuracy: %.2f%% | First Mismatch at position %d ('%c' vs '%c')%n",
+                    matched, original.length(), accuracy, firstMismatchPos + 1,
+                    original.charAt(firstMismatchPos), typed.charAt(firstMismatchPos));
         }
     }
 
     public static void main(String[] args) {
-        checkDuplicateSeats(new int[]{101, 102, 103, 102, 105});
-        checkDuplicateSeats(new int[]{101, 102, 103, 104, 105});
+        checkTypingAccuracy("hello world", "hello worlt");
+        checkTypingAccuracy("coding", "coding");
     }
 }
