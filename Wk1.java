@@ -1,36 +1,23 @@
-public class InventoryBalancer {
-    static void analyzeInventory(int[] sectionA, int[] sectionB) {
-        int totalA = 0, totalB = 0;
-        for (int i = 0; i < sectionA.length; i++) totalA += sectionA[i];
-        for (int i = 0; i < sectionB.length; i++) totalB += sectionB[i];
+public class WordLengthProfiler {
+    static void classifyWordLengths(String review) {
+        String[] words = review.split("\\s+");
+        int shortCount = 0, mediumCount = 0, longCount = 0;
 
-        String status = (totalA == totalB) ? "Balanced" : "Not Balanced";
-
-        int highest = sectionA[0];
-        String highestSection = "Section A";
-        int highestIndex = 0;
-
-        for (int i = 0; i < sectionA.length; i++) {
-            if (sectionA[i] > highest) {
-                highest = sectionA[i];
-                highestSection = "Section A";
-                highestIndex = i;
-            }
-        }
-        for (int i = 0; i < sectionB.length; i++) {
-            if (sectionB[i] > highest) {
-                highest = sectionB[i];
-                highestSection = "Section B";
-                highestIndex = i;
+        for (int i = 0; i < words.length; i++) {
+            int len = words[i].length();
+            if (len >= 1 && len <= 4) {
+                shortCount++;
+            } else if (len >= 5 && len <= 8) {
+                mediumCount++;
+            } else {
+                longCount++;
             }
         }
 
-        System.out.println("Section A Total: " + totalA + " | Section B Total: " + totalB +
-                " | Status: " + status + " | Highest Quantity: " + highest +
-                " (" + highestSection + ", Item " + (highestIndex + 1) + ")");
+        System.out.println("Short: " + shortCount + " | Medium: " + mediumCount + " | Long: " + longCount);
     }
 
     public static void main(String[] args) {
-        analyzeInventory(new int[]{20, 15, 30}, new int[]{25, 10, 30});
+        classifyWordLengths("This movie was absolutely fantastic and thrilling");
     }
 }
