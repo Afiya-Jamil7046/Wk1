@@ -1,30 +1,36 @@
-public class StreakAnalyzer {
-    static void findLongestStreak(String signalLog) {
-        int currentStreak = 1;
-        char currentChar = signalLog.charAt(0);
+public class InventoryBalancer {
+    static void analyzeInventory(int[] sectionA, int[] sectionB) {
+        int totalA = 0, totalB = 0;
+        for (int i = 0; i < sectionA.length; i++) totalA += sectionA[i];
+        for (int i = 0; i < sectionB.length; i++) totalB += sectionB[i];
 
-        int longestStreak = 1;
-        char longestChar = signalLog.charAt(0);
+        String status = (totalA == totalB) ? "Balanced" : "Not Balanced";
 
-        for (int i = 1; i < signalLog.length(); i++) {
-            if (signalLog.charAt(i) == currentChar) {
-                currentStreak++;
-            } else {
-                currentChar = signalLog.charAt(i);
-                currentStreak = 1;
+        int highest = sectionA[0];
+        String highestSection = "Section A";
+        int highestIndex = 0;
+
+        for (int i = 0; i < sectionA.length; i++) {
+            if (sectionA[i] > highest) {
+                highest = sectionA[i];
+                highestSection = "Section A";
+                highestIndex = i;
             }
-
-            if (currentStreak > longestStreak) {
-                longestStreak = currentStreak;
-                longestChar = currentChar;
+        }
+        for (int i = 0; i < sectionB.length; i++) {
+            if (sectionB[i] > highest) {
+                highest = sectionB[i];
+                highestSection = "Section B";
+                highestIndex = i;
             }
         }
 
-        System.out.println("Longest Streak: '" + longestChar + "' repeated " + longestStreak + " times");
+        System.out.println("Section A Total: " + totalA + " | Section B Total: " + totalB +
+                " | Status: " + status + " | Highest Quantity: " + highest +
+                " (" + highestSection + ", Item " + (highestIndex + 1) + ")");
     }
 
     public static void main(String[] args) {
-        findLongestStreak("RRGGGYRR");
-        findLongestStreak("RRRRYYGG");
+        analyzeInventory(new int[]{20, 15, 30}, new int[]{25, 10, 30});
     }
 }
