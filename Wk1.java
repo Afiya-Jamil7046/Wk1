@@ -1,0 +1,6 @@
+public class ClassName {
+    public static void main(String[] args) {
+        // your code goes here
+        System.out.println("Hello, World!");
+    }
+}
